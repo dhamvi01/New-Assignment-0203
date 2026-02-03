@@ -1,182 +1,241 @@
-Here’s the clean **README.md** content again — you can copy-paste it directly into your repository.
 
-To download/save it easily:
-
-1. Copy everything inside the ```markdown
-2. Open a text editor (Notepad, VS Code, etc.)
-3. Paste the content
-4. Save the file as `README.md` (make sure it has the .md extension)
-
-```markdown
 # Document Question Answering System (RAG-based)
-
-**A Retrieval-Augmented Generation (RAG) pipeline for asking natural language questions over PDF documents.**
-
-This project implements a complete local RAG-based Q&A system that:
-
-- Ingests PDF documents
-- Creates embeddings
-- Stores them in a vector database
-- Retrieves relevant chunks
-- Generates grounded answers using a Large Language Model
 
 ## Overview
 
-The system demonstrates core modern LLM-powered application patterns:
+This repository contains a **Retrieval-Augmented Generation (RAG)** based system that enables users to ask natural language questions over a collection of documents (PDFs). The system retrieves relevant document chunks using vector similarity search and generates grounded answers using a Large Language Model (LLM).
 
-- Document ingestion & text extraction  
-- Semantic chunking  
-- Vector embeddings  
-- Efficient similarity-based retrieval  
-- Context-grounded answer generation  
-- Source attribution
+The solution demonstrates core principles of modern **LLM-powered systems**, including document ingestion, embedding generation, vector storage, retrieval orchestration, and answer synthesis.
 
-## Quick Setup Instructions
+---
+
+## a. Quick Setup Instructions
 
 ### Prerequisites
 
-- Python 3.10 or higher  
-- Git  
-- OpenAI API key (or compatible LLM provider)
+* Python **3.10+**
+* Git
+* OpenAI API key (or compatible LLM provider)
 
-### Steps
+---
 
-1. Clone the repository
-
-```bash
-git clone https://github.com/your-username/your-repo-name.git
-cd your-repo-name
-```
-
-2. Create and activate virtual environment
+### 1️ Clone the Repository
 
 ```bash
-# Linux / macOS
-python -m venv venv
-source venv/bin/activate
-
-# Windows
-python -m venv venv
-venv\Scripts\activate
+git clone <repo-url>
+cd <repo-name>
 ```
 
-3. Install dependencies
+---
+
+### 2️ Create Virtual Environment
+
+```bash
+python -m venv venv
+source venv/bin/activate   # Linux / Mac
+venv\Scripts\activate      # Windows
+```
+
+---
+
+### 3️ Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-4. Set your API key
+---
+
+### 4️ Set Environment Variables
 
 ```bash
-export OPENAI_API_KEY=sk-......          # Linux/macOS
-# or
-set OPENAI_API_KEY=sk-......             # Windows (cmd)
-# or create a .env file
+export OPENAI_API_KEY=your_api_key_here
 ```
 
-5. Run the application
+(or use `.env` file)
+
+---
+
+### 5️ Run the Notebook / Script
 
 ```bash
 python app.py
-# or
-jupyter notebook notebook.ipynb    # if using notebook version
 ```
 
-You can now ask questions about the loaded documents.
+Ask questions against the loaded documents and receive contextual answers.
 
-## Architecture
+---
+
+## b. Architecture Overview
+
+### High-Level Architecture
 
 ```
 User Query
-    ↓
-Retriever (Vector Similarity Search)
-    ↓
+    |
+    v
+Retriever (Vector Search)
+    |
+    v
 Relevant Document Chunks
-    ↓
-LLM (with retrieved context)
-    ↓
-Final Answer + Cited Sources
+    |
+    v
+LLM (Answer Generation)
+    |
+    v
+Final Answer + Sources
 ```
 
-### Main Components
+### Components
 
-- **Document Loader** — PDF → text  
-- **Text Splitter** — overlapping semantic chunks  
-- **Embedding Model** — sentence-transformers / OpenAI  
-- **Vector Store** — Chroma (persistent, local)  
-- **LLM** — GPT-4 (or GPT-3.5-turbo / open-source alternative)  
-- **Orchestration** — LangChain
+* **Document Loader**: Loads PDFs and extracts text
+* **Text Splitter**: Breaks documents into overlapping chunks
+* **Embedding Model**: Converts text into dense vectors
+* **Vector Store**: Stores and retrieves vectors using similarity search
+* **LLM**: Generates final answers grounded in retrieved context
 
-## Technology Choices & Rationale
+---
 
-| Component         | Options Considered                  | Final Choice          | Reason                              |
-|-------------------|--------------------------------------|-----------------------|-------------------------------------|
-| LLM               | GPT-3.5, GPT-4, Llama, Mistral      | GPT-4                 | Superior reasoning & coherence      |
-| Embeddings        | OpenAI, HuggingFace all-mpnet, ...  | HuggingFace MiniLM    | Fast, free, good quality            |
-| Vector Database   | FAISS, Chroma, Pinecone, Weaviate   | Chroma                | Easy local persistence & simplicity |
-| Framework         | LangChain, LlamaIndex, custom       | LangChain             | Rich integrations & community       |
+## c. Productionization & Scalability (AWS / GCP / Azure)
 
-Other decisions:
+To productionize this solution, the following would be required:
 
-- Overlapping chunks → better context preservation  
-- Return source chunks → explainability & trust  
-- Strict retrieval grounding → reduced hallucination
+### Infrastructure
 
-## Productionization Path (AWS / GCP / Azure)
+* **API Layer**: FastAPI / Flask for inference
+* **Containerization**: Docker
+* **Compute**:
 
-- **API Layer**: FastAPI / Flask  
-- **Container**: Docker  
-- **Orchestration**: ECS / EKS / Cloud Run / AKS  
-- **Storage**: S3 / GCS / Blob + managed vector DB (Pinecone / Weaviate / Qdrant / Azure AI Search)  
-- **CI/CD**: GitHub Actions (test, build, deploy, embedding refresh)  
-- **Scalability features**: async endpoints, query caching, horizontal pod scaling, background ingestion
+  * AWS ECS / EKS
+  * Azure App Service / AKS
+  * GCP Cloud Run / GKE
 
-## Engineering Standards
+### Storage
 
-✅ Done
+* Object Storage:
 
-- Modular code structure  
-- Clear naming & type hints  
-- Reproducible setup (requirements.txt)  
-- Source attribution in answers  
-- Local vector store persistence
+  * AWS S3 / Azure Blob / GCS
+* Managed Vector DB:
 
-⌛ Skipped (time-constrained)
+  * Pinecone / Weaviate / Qdrant / Azure AI Search
 
-- Unit / integration tests  
-- Automated RAG evaluation (RAGAS)  
-- Load/performance testing  
-- Authentication & RBAC
+### CI/CD
 
-## AI Tools Usage
+* GitHub Actions for:
 
-Used during development for:
+  * Testing
+  * Embedding refresh
+  * Model updates
+  * Automated deployment
 
-- Prompt refinement  
-- Debugging LangChain chains  
-- Code structure suggestions  
-- Architectural feedback  
+### Scalability
 
-→ All outputs were manually reviewed and adapted.
+* Horizontal scaling via stateless APIs
+* Async request handling
+* Caching frequent queries
+* Background ingestion pipelines
 
-## Next Steps / With More Time
+---
 
-- Automated evaluation (RAGAS, LLM-as-a-judge)  
-- Semantic caching layer  
-- Metadata filtering (document type, date, section)  
-- Web UI (Streamlit / Gradio / React)  
-- Multi-document agentic reasoning  
-- Embedding drift detection & periodic re-indexing  
-- Hybrid search (keyword + vector)
+## d. RAG / LLM Approach & Decisions
+
+### Choices Considered
+
+| Component     | Options Considered          | Final Choice       |
+| ------------- | --------------------------- | ------------------ |
+| LLM           | GPT-3.5, GPT-4, Open-source | GPT-4              |
+| Embeddings    | OpenAI, HuggingFace         | HuggingFace MiniLM |
+| Vector DB     | FAISS, Chroma, Pinecone     | Chroma             |
+| Orchestration | LangChain, Custom           | LangChain          |
+
+---
+
+### Final Decisions & Rationale
+
+* **LLM**: GPT-4 chosen for better reasoning and answer quality
+* **Embeddings**: Lightweight sentence transformer for cost and speed
+* **Vector DB**: Chroma for simplicity and local persistence
+* **Chunking Strategy**: Overlapping chunks to preserve semantic continuity
+
+---
+
+### Prompt & Context Management
+
+* Strict context injection from retrieved chunks
+* No hallucination-prone free generation
+* Sources attached to each response
+
+---
+
+### Guardrails
+
+* Max token limits
+* Retrieval-only grounding
+* Query length checks
+
+---
+
+### Quality & Observability (Planned)
+
+* Answer relevance scoring
+* Retrieval hit-rate tracking
+* Token usage logging
+
+---
+
+## e. Key Technical Decisions
+
+* **Separation of concerns**: Ingestion, retrieval, and generation are modular
+* **Chunk size tuning**: Balanced retrieval recall vs precision
+* **Local vector persistence**: Faster iteration during development
+* **Return source documents**: Improves explainability and trust
+
+---
+
+## f. Engineering Standards Followed
+
+### Followed
+
+* Modular, readable code
+* Clear variable naming
+* Reproducible environment setup
+* Version-controlled experiments
+
+### Skipped (Due to Time)
+
+* Unit tests
+* Advanced prompt evaluation
+* Load testing
+* Role-based access control
+
+---
+
+## g. Use of AI Tools in Development
+
+AI tools were used to:
+
+* Refine prompts and retrieval strategies
+* Debug LangChain integration issues
+* Improve code structure and documentation
+* Validate architectural decisions
+
+All outputs were reviewed and adapted manually.
+
+---
+
+## h. What I’d Do Differently With More Time
+
+* Add automated evaluation (RAGAS / LLM-as-judge)
+* Implement semantic caching
+* Add document-level metadata filtering
+* Build a UI (Streamlit / React)
+* Enable online learning / feedback loops
+* Add drift detection on embeddings
+
+---
 
 ## Summary
 
-A clean, modular, explainable RAG implementation that follows current industry best practices — ready to be extended into a production-grade document Q&A service.
+This project demonstrates a **practical, extensible RAG system** with strong foundations for production deployment on any major cloud provider. The architecture is modular, explainable, and aligned with current industry best practices for LLM-powered applications.
 
-Built with ❤️ using LangChain, Chroma, sentence-transformers & OpenAI
-```
 
-Replace `https://github.com/your-username/your-repo-name.git` with your actual repository URL before pushing.
-
-Let me know if you want any section shortened, expanded, or personalized (e.g. change LLM to Llama3, vector DB to FAISS, add screenshots placeholders, etc.)
